@@ -1,0 +1,43 @@
+diff --git a/i18n/ko/cosmic_files.ftl b/i18n/ko/cosmic_files.ftl
+index 5683c39..9443a2c 100644
+--- a/i18n/ko/cosmic_files.ftl
++++ b/i18n/ko/cosmic_files.ftl
+@@ -276,5 +276,5 @@ keywords = 폴더;관리자;
+ copy-to-button-label = 복사
+ move-to-button-label = 이동
+ clear-recents-history = 최근 기록 비우기
+-copy-path = 복사 경로
++copy-path = 경로 복사
+ move-to-title = 이동 위치 선택
+diff --git a/src/menu.rs b/src/menu.rs
+index d8c13ba..2b4ea15 100644
+--- a/src/menu.rs
++++ b/src/menu.rs
+@@ -203,11 +203,8 @@ pub fn context_menu<'a>(
+                 children.push(divider::horizontal::light().into());
+                 children.push(menu_item(fl!("rename"), Action::Rename).into());
+                 children.push(menu_item(fl!("cut"), Action::Cut).into());
+-                if modifiers.shift() && !modifiers.control() {
+-                    children.push(menu_item(fl!("copy-path"), Action::CopyPath).into());
+-                } else {
+-                    children.push(menu_item(fl!("copy"), Action::Copy).into());
+-                }
++                children.push(menu_item(fl!("copy"), Action::Copy).into());
++                children.push(menu_item(fl!("copy-path"), Action::CopyPath).into());
+                 // Should this simply bypass trash and remove the shortcut?
+                 children.push(menu_item(fl!("move-to-trash"), Action::Delete).into());
+                 let action_items = context_action_items(selected, selected_dir);
+@@ -247,11 +244,8 @@ pub fn context_menu<'a>(
+                     children.push(menu_item(fl!("rename"), Action::Rename).into());
+                     children.push(menu_item(fl!("cut"), Action::Cut).into());
+                 }
+-                if modifiers.shift() && !modifiers.control() {
+-                    children.push(menu_item(fl!("copy-path"), Action::CopyPath).into());
+-                } else {
+-                    children.push(menu_item(fl!("copy"), Action::Copy).into());
+-                }
++                children.push(menu_item(fl!("copy"), Action::Copy).into());
++                children.push(menu_item(fl!("copy-path"), Action::CopyPath).into());
+                 if selected_mount_point == 0 {
+                     children.push(menu_item(fl!("move-to"), Action::MoveTo).into());
+                 }
